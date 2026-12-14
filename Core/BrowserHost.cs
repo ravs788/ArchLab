@@ -6,31 +6,37 @@ using Microsoft.Playwright;
 
 namespace Core
 {
-    public class BrowserHost
+    public class BrowserHost : IAsyncDisposable
     {
 
-        private static IPlaywright _playwright;
-        private static IBrowser _browser;
+        private readonly IPlaywright _playwright;
+        private readonly IBrowser _browser;
+
+        private BrowserHost(IPlaywright playwright, IBrowser browser)
+        {
+            _playwright = playwright;
+            _browser = browser;
+        }
 
         public static async Task<BrowserHost> StartAsync()
         {
-            _playwright = await Playwright.CreateAsync();
+            var playwright = await Playwright.CreateAsync();
             try
             {
-                _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
+                var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
                 {
                     Headless = false
                 });
+                return new BrowserHost(playwright, browser);
             }
             catch
             {
-                _playwright.Dispose();
+                playwright.Dispose();
                 throw;
             }
-            return new BrowserHost();
         }
 
-        public static async ValueTask DisposeAsync()
+        public async ValueTask DisposeAsync()
         {
             try
             {
@@ -42,7 +48,7 @@ namespace Core
             }
         }
 
-        public static Task<IBrowserContext> NewContextAsync()
+        public Task<IBrowserContext> NewContextAsync()
         {
             return _browser.NewContextAsync(); // IBrowser
         }
