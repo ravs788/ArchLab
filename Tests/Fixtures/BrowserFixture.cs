@@ -10,11 +10,19 @@ namespace Tests.Fixtures
     public class BrowserFixture : IAsyncLifetime
     {
 
-        public async Task DisposeAsync() => await BrowserHost.DisposeAsync();
+        private BrowserHost? _host;
 
-        public async Task InitializeAsync() => await BrowserHost.StartAsync();
-        
+        public async Task InitializeAsync() => _host = await BrowserHost.StartAsync();
 
-        public Task<IBrowserContext> NewContextAsync() => BrowserHost.NewContextAsync();
+        public async Task DisposeAsync()
+        {
+            if (_host is not null)
+            {
+                await _host.DisposeAsync();
+            }
+        }
+
+        public Task<IBrowserContext> NewContextAsync() =>
+            (_host ?? throw new InvalidOperationException("The browser fixture has not started.")).NewContextAsync();
     }
 }
