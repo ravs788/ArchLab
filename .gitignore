@@ -1,0 +1,32 @@
+# .NET build and package output
+[Bb]in/
+[Oo]bj/
+*.nupkg
+*.snupkg
+
+# Test and coverage output
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+coverage.cobertura.xml
+coverage.opencover.xml
+
+# Playwright generated files
+.playwright/
+playwright-report/
+playwright/.cache/
+
+# Local IDE state
+.vs/
+.idea/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# OS metadata
+.DS_Store
+Thumbs.db
