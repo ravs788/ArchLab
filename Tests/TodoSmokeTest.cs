@@ -37,6 +37,19 @@ namespace Tests
             Assert.Equal("Todo", await _todoPage.ReadHeadingAsync());
         }
 
+        [Fact]
+        public async Task TaskCanbeAddedandCompleted()
+        {
+             var path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "todo.html");
+            await _todoPage.OpenAsync(new Uri(path).AbsoluteUri);
+
+            const string title = "Buy Milk";
+            await _todoPage.AddTodoAsync(title);
+            Assert.True(await _todoPage.IsVisibleAsync(title));
+            await _todoPage.CompleteTodoAsync(title);
+            Assert.True(await _todoPage.IsCompletedAsync(title));
+        }
+
 
     }
 }
