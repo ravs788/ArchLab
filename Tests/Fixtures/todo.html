@@ -6,7 +6,43 @@
 </head>
 <body>
     <main>
-        <h1>Todo</h1>
-    </main>
+    <h1>Todo</h1>
+
+    <form id="todo-form">
+        <label for="todo-title">New Todo</label>
+        <input id="todo-title" type="text" aria-label="New Todo" required>
+        <button type="submit" aria-label="Add">Add</button>
+    </form>
+
+    <ul id="todo-list"></ul>
+</main>
+
+<script>
+    const form = document.querySelector("#todo-form");
+    const titleInput = document.querySelector("#todo-title");
+    const list = document.querySelector("#todo-list");
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const title = titleInput.value.trim();
+        if (title === "") {
+            return;
+        }
+
+        const item = document.createElement("li");
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.setAttribute("aria-label", title);
+
+        label.append(checkbox, ` ${title}`);
+        item.append(label);
+        list.append(item);
+
+        form.reset();
+        titleInput.focus();
+    });
+</script>
 </body>
 </html>
